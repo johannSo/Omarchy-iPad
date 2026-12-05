@@ -240,3 +240,28 @@ dmesg has no -w). The user enters DFU with `orchard dfu enter`.
   switch: A7 4, A10X 12, else 6. Builds with orchard build (j120); the rebased build is not booted yet.
 - Follow-ups: Mesa PR (A10X device info) to OrchardLinux/mesa, packages recipe, orchard PR
   (J120 firmware recipe for gfx-t8011.bin + kernel bump) after the kernel PR merges.
+
+## 2026-12-05: #174 merged, stock kernel works, follow-up PRs
+
+- linux#174 merged (henrikklee added c656ae4d: A10X geometry block at +0x780 so all 34 StartTA
+  words fit). orchard 0.3.24 locks linux 33fa48a3 (has it); gfx-t8011.bin recipe exists (83187007).
+- iPad now: omarchy-a 0.4.10, linux-orchard-apple-16k 0.3.24 (installed over the old unowned
+  kernel files, 37 platform files + modules overwritten; none were owned), mesa 1:27.0.0.6-2
+  (A10X patch, built on the pi; package in boot-kit/j120-0.3.24/). Boot entry back to stock
+  (boot-entry.orig: t8011-j120.dtb, no pd_ignore_unused); backups boot-entry.pre-0.3.24/.pre-gpu.
+  updates/powervr.ko and t8011-j120-gpu.dtb removed. modprobe.d keeps exp_hw_support=1 until linux#188.
+- Stock test (RAM boot: package vmlinuz + stock dtb + old initrd + stock bootargs): no freeze
+  without pd_ignore_unused (the freezes were genpd turning DWI off); gpu-probe PASS A10X, labwc on
+  GPU, no GPU errors, runtime suspend. Screenshot logs/j120-0.3.24-gpu-desktop.png.
+  Unrelated: apple-aop "co-processor has crashed" (-62) in that boot.
+- `orchard launch` (CLI 0.3.20): m1n1 says "No installed system was found" on this 11-30 install.
+  Not investigated. USB NCM gadget stalls ~1 min after boot/replug (NETDEV WATCHDOG), repeatedly.
+- PRs: mesa#58 (A10X device info), linux#188 (A10X supported, CI green), orchard#582
+  (J120 gpu_desktop working, J121/J207/J208 untested). After mesa#58 a Mesa release is needed for
+  the packages repo to pick it up (packages tracks mesa releases).
+- pi: podman, libarchive-tools installed (omarchy-a build needs them); orchard 0.3.20.
+- 15:00-15:31 `orchard launch` fixed: stale loaders (`orchard data update`), then an m1n1 apcie-nvme
+  stale-completion bug (cid 27/43, logs/launch-0.3.24-j120-nvme-stale-cqe.log). Fix eef31712 on
+  m1n1 branch apcie-nvme-cqe-phase (trees/m1n1-cqe); `orchard launch --m1n1
+  boot-kit/m1n1-cqe-fix/m1n1.bin` boots the installed system. PR OrchardLinux/m1n1#26
+  (refs orchard#570). Host GUIs updated (launcher 0.3.18).
