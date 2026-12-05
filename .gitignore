@@ -1,0 +1,35 @@
+# Separate OrchardLinux repos cloned here (each has its own .git and remote)
+/omarchy-a/
+/orchard/
+/gpu/
+/tools/
+/resize-apfs/
+
+# Apple firmware / kernelcaches and device dumps (copyrighted, large, device-specific)
+/apple-data/
+*.adt
+kernelcache.*
+
+# Build output and binaries
+/boot-kit/**
+!/boot-kit/*/
+!/boot-kit/**/*.sh
+out/
+*.ko
+*.dtb
+*.pkg.tar.zst
+*.cpio.gz
+initrd
+initramfs*
+linux.bin
+
+# Logs
+/logs/
+*.log
+
+# Editor / OS junk
+.DS_Store
+*.swp
+*~
+.vscode/
+.idea/
